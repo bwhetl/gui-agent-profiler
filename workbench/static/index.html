@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GA 工作台 · 观察与复盘</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2327221e'/%3E%3Cpath d='M8 24L24 8M12 8h12v12' fill='none' stroke='%23e3a571' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/feedback.css">
+  <script defer src="/html2canvas.min.js"></script>
+  <script defer src="/app.js"></script>
+<link rel="stylesheet" href="/viewport.css"><script defer src="/viewport.js"></script></head>
+<body>
+<div id="entry-notice" class="entry-screen">
+  <section class="entry-card" aria-labelledby="entry-title">
+    <h1 id="entry-title">GA 工作台</h1>
+    <p id="entry-message" role="status">正在连接工作台…</p>
+    <button id="entry-retry" class="primary" hidden>重新连接</button>
+  </section>
+</div>
+<div class="shell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">↗</span><div><strong>GA 工作台</strong><small>观察 · 复盘 · 改进</small></div><button id="hide-sidebar" class="icon mobile-only" title="收起导航" aria-label="收起导航">‹</button></div>
+    <nav class="tabs" aria-label="工作区"><button id="records-tab" class="active">执行记录</button><button id="feedback-tab">界面反馈 <span id="feedback-count"></span></button><button id="live-tab">虚拟机直播<span id="live-recording-indicator" title="录制中" aria-label="录制中" hidden>●</span></button><button id="timing-tab">耗时分析</button><button id="infra-tab">自部署推理</button><button id="routing-tab">会话队列</button></nav>
+    <section id="infra-catalog" hidden><label for="infra-search">DSH 运行记录</label><input type="search" id="infra-search" placeholder="搜索任务、模型或服务器"><div id="infra-runs"></div></section>
+    <details class="sidebar-tools"><summary>DSH 版本与更新</summary><p id="dsh-update-status">读取中…</p><small>检查DSH更新.cmd · 验收DSH更新.cmd</small></details>
+    <div class="sidebar-tools"><input id="search" type="search" placeholder="搜索记录" aria-label="搜索记录"><label class="check"><input id="show-tests" type="checkbox">包含工作台自测</label><label class="check"><input id="show-empty" type="checkbox">包含无图片记录</label></div>
+    <section id="running-sessions" aria-label="运行中的执行记录" hidden></section>
+    <div id="session-list" class="session-list"></div>
+    <div class="sidebar-foot"><span class="dot"></span><span id="connection">连接中</span><span id="build" title="页面版本"></span></div>
+  </aside>
+  <div id="sidebar-backdrop" aria-hidden="true" hidden></div>
+  <main id="workspace">
+    <header class="topbar">
+      <div class="heading"><button class="icon" id="toggle-sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="展开导航">☰</button><div><h1 id="title">执行记录</h1><p id="subtitle">用截图和回执还原每一步</p></div></div>
+      <div class="top-actions"><button id="help" class="icon" title="键盘与鼠标操作">?</button></div>
+    </header>
+    <section id="infra-view" hidden><iframe id="infra-frame" title="自部署推理分析"></iframe></section>
+    <section id="routing-view" hidden><iframe id="routing-frame" title="会话队列"></iframe></section><section id="timing-view" hidden><iframe id="timing-frame" title="GA 耗时分析"></iframe></section><section id="live-view" hidden><iframe id="live-frame" title="虚拟机只读直播" allow="fullscreen"></iframe></section>
+    <section id="record-view" class="record-view">
+      <div class="replay-toolbar">
+        <div class="row"><button id="prev" title="上一步（←）">←</button><span id="position">0 / 0</span><button id="next" title="下一步（→）">→</button><span class="separator"></span><label class="check"><input id="follow" type="checkbox">跟随最新</label></div>
+        <div class="row"><button id="overlays" class="selected" title="显示动作位置">动作标记</button><button id="toggle-info" aria-controls="step-info" aria-expanded="false">步骤信息</button><button id="focus" title="专注对比（D），Esc 退出">专注对比</button></div>
+      </div>
+      <div class="replay-body">
+        <div class="compare-area" id="compare-area">
+          <div class="image-tools"><span id="image-hint">点击图片放大 · 滚轮缩放 · 拖动平移</span><div class="row"><button id="native-size" class="text-button" title="一个截图像素对应一个屏幕像素">原始大小</button><button id="fit" class="text-button">适应窗口</button></div></div>
+          <div class="compare-grid single-image" id="comparison">
+            <section class="image-panel" id="before-panel" hidden><div class="panel-label"><span>操作前</span><small id="before-size"></small><button class="image-layout" id="before-layout" aria-controls="comparison" aria-label="单独查看操作前截图" hidden>单图查看</button></div><div id="before-stage" class="image-stage"><canvas id="before-canvas"></canvas><span class="image-empty">选择一条执行记录</span></div></section>
+            <section class="image-panel" id="after-panel"><div class="panel-label"><span>操作后</span><small id="after-size"></small><button class="image-layout" id="after-layout" aria-controls="comparison" aria-label="单独查看操作后截图" hidden>单图查看</button></div><div id="after-stage" class="image-stage"><canvas id="after-canvas"></canvas><span class="image-empty">选择一条执行记录</span></div></section>
+          </div>
+          <div class="focus-caption" id="focus-caption">
+            <button id="focus-prev" title="上一步" aria-label="上一步" disabled>←</button>
+            <details><summary id="focus-position">步骤 0 / 0</summary><p id="focus-description"></p></details>
+            <button id="focus-next" title="下一步" aria-label="下一步" disabled>→</button>
+            <button id="focus-feedback">标注意见</button>
+            <button id="focus-exit">退出</button>
+          </div>
+        </div>
+        <aside class="step-info" id="step-info">
+          <h2>本步操作</h2>
+          <div id="step-summary"><p class="empty-note">选择记录后查看操作细节</p></div>
+          <details id="step-receipt" hidden><summary>原始工具请求与回执</summary><pre id="step-raw" tabindex="0"></pre></details>
+        </aside>
+      </div>
+      <section id="share-panel" hidden aria-label="分享设置"><div class="row"><input id="share-title" aria-label="分享标题" maxlength="200" placeholder="分享标题"><span id="share-count"></span><button id="share-all">全选</button><button id="share-none">清空</button><button id="share-download" class="primary">导出 HTML</button><button id="share-close">收起</button></div><details><summary>编辑本步分享说明</summary><textarea id="share-description" aria-label="本步分享说明" maxlength="20000"></textarea></details><span id="share-error" role="alert"></span></section>
+<section class="step-strip-wrap"><div class="strip-title"><h2>操作步骤</h2><span id="run-status"></span><button id="share-open" class="primary" aria-controls="share-panel" aria-expanded="false">分享步骤</button></div><div id="step-strip" class="step-strip"></div></section>
+    </section>
+    <section id="feedback-view" class="feedback-view" hidden>
+      <div class="feedback-heading"><select id="feedback-filter" aria-label="筛选处理状态"><option value="">全部状态</option><option>待处理</option><option>处理中</option><option>待验收</option><option>已完成</option></select></div>
+      <div id="feedback-list" class="feedback-list"></div><div id="feedback-detail" class="feedback-detail" hidden></div>
+    </section>
+  </main>
+</div>
+<div id="annotation-modal" class="modal" hidden>
+  <section class="annotation-dialog" role="dialog" aria-modal="true" aria-labelledby="annotation-title">
+    <header><div><h2 id="annotation-title">在画面上说明修改意见</h2><small>画面已冻结，标注不会随页面变化移动</small></div><button id="cancel-annotation" class="icon" title="关闭批注">✕</button></header>
+    <div class="annotation-body" id="annotation-body">
+      <div class="annotation-work">
+        <div class="annotation-controls">
+          <div class="draw-tools" role="group" aria-label="标注工具">
+            <button data-draw="rect" class="selected" aria-pressed="true">框选</button>
+            <button data-draw="arrow" aria-pressed="false">箭头</button>
+            <button data-draw="pen" aria-pressed="false">画笔</button>
+            <button data-draw="pan" aria-pressed="false">平移</button>
+            <button id="undo">撤销</button>
+            <span id="annotation-count">0 处标注</span>
+          </div>
+          <div class="annotation-zoom" role="group" aria-label="标注画布缩放">
+            <button id="annotation-minus" aria-label="缩小标注画布" title="缩小">−</button>
+            <output id="annotation-scale" aria-label="相对适应窗口的缩放">100%</output>
+            <button id="annotation-plus" aria-label="放大标注画布" title="放大">＋</button>
+            <button id="annotation-fit">适应窗口</button>
+          </div>
+        </div>
+        <div id="annotation-stage" tabindex="0" aria-label="标注画布"><div class="annotation-surface"><canvas id="annotation-canvas"></canvas></div></div>
+      </div>
+      <aside class="annotation-form" id="annotation-form">
+        <div class="comment-heading"><h3>修改意见</h3><button id="add-comment">＋ 新增一条</button></div>
+        <div id="comment-list" class="comment-list"></div>
+        <div class="comment-label"><strong id="active-comment">意见 1</strong><button id="delete-comment" class="text-button">删除这条</button></div>
+        <textarea id="feedback-text" aria-labelledby="active-comment" placeholder="描述这一个区域的问题和希望的效果。" maxlength="10000"></textarea>
+        <div class="row"><label class="check"><input type="checkbox" id="whole-page">针对整张界面</label><button id="clear-regions" class="text-button">清除本条标注</button></div>
+        <label class="file-label">为本条意见附加草图<input type="file" id="sketch" accept="image/png,image/jpeg,image/webp"></label><div id="sketch-preview" hidden></div>
+      </aside>
+    </div>
+    <footer class="annotation-footer">
+      <div><p id="feedback-context" class="muted"></p><div id="feedback-error" role="alert"></div></div>
+      <button id="submit-feedback" class="primary">保存整组意见</button>
+    </footer>
+  </section>
+</div>
+<button id="annotate" class="primary floating-feedback" title="标注意见（可拖动）" aria-label="标注意见" hidden>✎</button>
+
+<div id="toast" role="status" hidden></div>
+<dialog id="feedback-image-viewer" aria-labelledby="feedback-image-title">
+  <header><h2 id="feedback-image-title"></h2><div class="row"><button id="feedback-image-size">原始大小</button><button id="feedback-image-close">关闭</button></div></header>
+  <div id="feedback-image-stage" tabindex="0" aria-label="图片查看区域"><img id="feedback-image-photo" alt=""></div>
+</dialog>
+<dialog id="help-dialog"><h2>操作方式</h2><p>← / → 切换步骤，Home / End 到首尾。</p><p>D 进入专注对比，Esc 返回。</p><p>点击图片放大，滚轮缩放，放大后拖动平移；双击或“适应窗口”还原。</p><p>“标注意见”冻结当前网页，可框选、画箭头、手绘并附加草图。</p><form method="dialog"><button>知道了</button></form></dialog>
+</body>
+</html>

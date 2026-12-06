@@ -1,0 +1,59 @@
+visualization:
+  multi_run_defaults: [capacity, first_token, decode, efficiency]
+  single_run_defaults: [request_latency_over_time, first_token_over_time, tpot_over_time, request_timeline]
+  multi_run_plots:
+    capacity:
+      type: scatter_line
+      title: "请求吞吐与尾延迟 · P95 · ms"
+      x: {metric: request_throughput, stat: avg}
+      y: {metric: request_latency, stat: p95}
+      labels: [concurrency]
+      groups: [experiment_group]
+      autoscale: both
+    first_token:
+      type: scatter_line
+      title: "请求吞吐与首token时间 · P95 · ms"
+      x: {metric: request_throughput, stat: avg}
+      y: {metric: time_to_first_token, stat: p95}
+      labels: [concurrency]
+      groups: [experiment_group]
+      autoscale: both
+    decode:
+      type: scatter_line
+      title: "请求吞吐与TPOT · P95 · ms/token"
+      x: {metric: request_throughput, stat: avg}
+      y: {metric: time_per_output_token, stat: p95, source: aggregated}
+      y_label: "TPOT（ms/token，请求均值）"
+      labels: [concurrency]
+      groups: [experiment_group]
+      autoscale: both
+    efficiency:
+      type: pareto
+      title: "每卡输出token/s与请求延迟ms"
+      x: {metric: request_latency, stat: avg}
+      y: {metric: output_token_throughput_per_npu, stat: avg, source: aggregated}
+      y_label: "输出tokens/s/NPU"
+      labels: [concurrency]
+      groups: [experiment_group]
+      autoscale: both
+  single_run_plots:
+    request_latency_over_time:
+      type: scatter
+      x: request_number
+      y: request_latency
+      title: "各请求完整耗时"
+    first_token_over_time:
+      type: scatter
+      x: request_number
+      y: time_to_first_token
+      title: "各请求首token耗时"
+    tpot_over_time:
+      type: scatter
+      x: request_number
+      y: {metric: time_per_output_token, source: requests}
+      title: "各请求TPOT · 首token后的平均生成间隔"
+    request_timeline:
+      type: request_timeline
+      x: request_start_ns
+      y: time_to_first_token
+      title: "请求时间线 · 首token与后续生成"

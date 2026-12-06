@@ -1,0 +1,10 @@
+{
+  "guidellm": {
+    "repository": "vllm-project/guidellm",
+    "commit": "2aeb2fbdd80e0b08d45dd318a9152737751b2a40"
+  },
+  "aiperf": {
+    "repository": "ai-dynamo/aiperf",
+    "commit": "6b565f4e4872755087c13285ba43dd0695c12b8a"
+  }
+}

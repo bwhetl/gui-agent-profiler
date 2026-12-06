@@ -1,0 +1,6 @@
+{"event":"call","index":1,"name":"ga_observe","wall":1733472001.510,"arguments":{"monitor":0}}
+{"event":"result","index":1,"name":"ga_observe","wall":1733472002.090,"content":[{"type":"image"}]}
+{"event":"call","index":2,"name":"ga_act","wall":1733472003.980,"arguments":{"frame_id":"f001","actions":[{"action":"click","point_px":[640,420]}]}}
+{"event":"result","index":2,"name":"ga_act","wall":1733472004.670,"content":[{"type":"image"}]}
+{"event":"call","index":3,"name":"ga_act","wall":1733472006.160,"arguments":{"frame_id":"f002","actions":[{"action":"type_text","text":"allReduce"},{"action":"press_key","key":"Enter"}]}}
+{"event":"result","index":3,"name":"ga_act","wall":1733472006.890,"content":[{"type":"image"}]}

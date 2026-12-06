@@ -1,0 +1,7 @@
+{
+  "management_channel": "ABSOLUTE_VM_MANAGEMENT_QUEUE_DIRECTORY",
+  "guest_root": "C:\\Users\\YOUR_VM_USER\\GA-Windows-MCP",
+  "python_seed": "ABSOLUTE_GUEST_PYTHON_SEED_DIRECTORY",
+  "expected_computer": "YOUR_VM_COMPUTER",
+  "expected_user": "YOUR_VM_USER"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "apps": ["SVG-Edit", "svgedit"],
+    "version": "7.3.8",
+    "intents": ["画圆", "绘制圆形", "画椭圆", "绘制椭圆", "椭圆", "圆形标注", "draw ellipse", "draw an ellipse", "ellipse", "draw circle", "draw a circle", "circle"],
+    "card": {
+      "when": "SVG-Edit 7.3.8 用常规椭圆工具新建形状，全程不按修饰键。",
+      "observed": "按下点是中心。两条半轴等于水平、垂直位移的绝对值，单位为文档像素。",
+      "check": "按屏幕拖距估算时先除以画布缩放倍率，释放后核对中心与直径。",
+      "verified": "原版另存 SVG 回读圆心和两条半轴。",
+      "evidence": "runtime/app/application_reference/verification.md#ellipse"
+    }
+  },
+  {
+    "apps": ["SVG-Edit", "svgedit"],
+    "version": "7.3.8",
+    "intents": ["移动顶点", "修改顶点", "编辑顶点", "编辑路径节点", "顶点", "节点", "edit vertex", "move vertex", "edit node", "move node", "edit path node", "nodes"],
+    "card": {
+      "when": "SVG-Edit 7.3.8 中单选一条实际的闭合路径，或已看到沿该路径轮廓排列的节点。",
+      "observed": "虚线选框周围有八个缩放柄时，在能点到路径的位置再单击一次。沿轮廓出现节点后才拖目标节点。",
+      "check": "若仍显示选框，检查是否选了原生矩形、多个对象或上层遮挡物。拖后核对其余顶点。",
+      "verified": "原版另存 SVG 回读目标与其余顶点的坐标。",
+      "evidence": "runtime/app/application_reference/verification.md#nodes"
+    }
+  }
+]

@@ -1,0 +1,26 @@
+/* 多条意见与编号区域的对应关系。 */
+details:not([open]) > :not(summary){display:none}
+.sidebar-tools>.check{display:flex;margin-bottom:6px}.image-tools .selected{background:var(--soft);border-radius:6px}
+.annotation-form{width:360px;gap:11px}.comment-heading,.comment-label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}.comment-heading button{font-size:12px;padding:5px 9px}.comment-label{margin-top:2px}.comment-label strong{font-size:13px}.comment-label button{font-size:11px}.comment-list{display:flex;flex-direction:column;gap:5px;max-height:120px;min-height:35px;overflow:auto;flex-shrink:0}.comment-choice{display:flex;align-items:center;gap:9px;text-align:left;font-size:12px;padding:6px 9px;min-height:34px;flex-shrink:0;min-width:0}.comment-choice .comment-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.number-badge{display:inline-grid;place-items:center;width:23px;height:23px;min-width:23px;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-size:12px}.comment-choice small{margin-left:auto;font-size:10px;white-space:nowrap}#feedback-text{min-height:110px}#submit-feedback{flex-shrink:0}.annotation-form>.row{justify-content:space-between}.annotation-form .file-label{flex-shrink:0}.annotation-form .row .text-button{font-size:11px}
+.feedback-item{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}.feedback-item h3{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:16px}.feedback-item .feedback-description{font-size:14px}.feedback-exports{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.feedback-doc-path{font:12px/1.8 Consolas,monospace;overflow-wrap:anywhere;background:var(--bg);padding:10px;border-radius:8px}.feedback-detail>header h2{font-size:18px}.feedback-item .tag{margin-left:auto}.feedback-item h4{font-size:13px;margin:12px 0 6px}#feedback-updates{color:var(--accent);font-size:12px}
+.annotation-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-top:1px solid var(--line);flex-shrink:0}
+.annotation-footer>div{min-width:0}
+.feedback-image-button{display:block;max-width:100%;padding:0;overflow:hidden;cursor:zoom-in}
+.feedback-image-button img{display:block;max-width:100%;max-height:60dvh;object-fit:contain}
+#feedback-image-viewer{width:94vw;max-width:none;max-height:94dvh;padding:0;overflow:hidden}
+#feedback-image-viewer[open]{display:flex;flex-direction:column}
+#feedback-image-viewer header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#feedback-image-stage{min-height:0;overflow:auto;padding:12px;background:var(--bg)}
+#feedback-image-photo{display:block;max-width:100%;max-height:calc(94dvh - 86px);object-fit:contain;margin:auto}
+#feedback-image-stage.native-size img{max-width:none;max-height:none;margin:0}
+.annotation-controls,.annotation-zoom{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.annotation-controls{flex-shrink:0;gap:8px 16px;margin-bottom:10px}
+.annotation-controls .draw-tools{margin:0;flex-wrap:wrap}
+.annotation-zoom{font-size:12px}
+.annotation-zoom button{padding:5px 8px}
+#annotation-scale{min-width:3.5em;text-align:center;font-variant-numeric:tabular-nums}
+#sketch-preview{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#sketch-preview img{max-width:calc(100% - 52px)}
+@media(max-width:1150px){.annotation-form{width:315px}}
+@media(max-width:900px){.annotation-form{display:flex;width:100%;height:auto;flex:0 1 clamp(145px,40dvh,320px);min-height:0}.comment-list{max-height:70px}.annotation-work{min-height:0}.annotation-form .file-label{padding:5px}.annotation-footer{padding:8px 12px}}
+@media(max-width:900px) and (max-height:600px){.annotation-form{flex-basis:32dvh}.annotation-dialog>header{padding-block:10px}.annotation-controls{margin-bottom:6px}}

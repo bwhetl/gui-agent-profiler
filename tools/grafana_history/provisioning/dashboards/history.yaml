@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: 推理实验
+    folder: 模型推理
+    type: file
+    options:
+      path: $GA_HISTORY_DASHBOARDS

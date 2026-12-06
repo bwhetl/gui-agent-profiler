@@ -1,0 +1,9 @@
+.local/
+.venv/
+__pycache__/
+controls/
+runs/
+wheelhouse/
+browser-cache/
+*.tgz
+editor_release.txt

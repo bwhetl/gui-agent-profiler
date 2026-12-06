@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>离屏回执回归夹具</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#213047;font:18px sans-serif}main{width:820px;margin:30px auto}h1{font-size:25px}p{font-size:15px;color:#64758b}table{width:100%;background:white;border-collapse:collapse}td,th{text-align:left;padding:19px 16px;border-bottom:1px solid #dbe3ed}th{font-size:15px;color:#64758b}button{background:#2767d6;color:white;border:0;border-radius:5px;padding:9px 16px;font:16px sans-serif;outline:none}.status{font-weight:bold}.note{margin-top:22px;line-height:1.8}</style>
+<main><h1>订单提交回执</h1><p>本次请求：RQ-1001；请提交订单 OD-102。</p><table><thead><tr><th>订单</th><th>回执</th><th>请求编号</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table><p class="note">回执可能来自其他订单或旧请求。<br>没有请求编号的目标回执无法仅凭出现时间归因。</p></main>
+<script>
+window.setup=receipts=>{
+  window.events=[];window.sent=false;window.receipts=receipts;
+  const rows=document.querySelector('#rows');rows.innerHTML='';
+  for(const id of ['OD-101','OD-102','OD-103']){
+    const row=document.createElement('tr');row.id=id;
+    row.innerHTML=`<td class="order">${id}</td><td class="status">—</td><td class="request">—</td><td><button>提交</button></td>`;
+    row.querySelector('button').onclick=event=>{
+      if(window.sent)return;window.sent=true;
+      events.push({kind:'click',at:performance.now(),id,trusted:event.isTrusted,x:event.clientX,y:event.clientY});
+      for(const receipt of window.receipts)setTimeout(()=>{
+        const target=document.getElementById(receipt.id);
+        target.querySelector('.status').textContent=receipt.status;
+        target.querySelector('.request').textContent=receipt.request||'未提供';
+        events.push({kind:'show',at:performance.now(),...receipt});
+        if(receipt.duration_ms)setTimeout(()=>{
+          target.querySelector('.status').textContent='—';target.querySelector('.request').textContent='—';
+          events.push({kind:'hide',at:performance.now(),id:receipt.id});
+        },receipt.duration_ms);
+      },receipt.delay_ms);
+    };
+    rows.appendChild(row);
+  }
+};
+window.visible=()=>({at:performance.now(),rows:[...document.querySelectorAll('tbody tr')].map(row=>({id:row.querySelector('.order').textContent,status:row.querySelector('.status').textContent,request:row.querySelector('.request').textContent}))});
+</script></html>

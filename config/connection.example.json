@@ -1,0 +1,7 @@
+{
+  "vm_id": "YOUR_VM_UUID",
+  "service_id": "YOUR_INDEPENDENT_HYPERV_SERVICE_UUID",
+  "controller_url": "http://127.0.0.1:18771",
+  "lease_root": "ABSOLUTE_SHARED_VM_LEASE_DIRECTORY",
+  "session_timeout_s": 12
+}

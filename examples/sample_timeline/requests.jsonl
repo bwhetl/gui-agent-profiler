@@ -1,0 +1,9 @@
+{"event":"request","num":1,"route":"/v1/responses","wall":1733472000.000,"bytes":142000,"image_blocks":1}
+{"event":"headers","num":1,"route":"/v1/responses","wall":1733472000.620}
+{"event":"stream_end","num":1,"route":"/v1/responses","wall":1733472001.480}
+{"event":"request","num":2,"route":"/v1/responses","wall":1733472002.150,"bytes":286400,"image_blocks":2}
+{"event":"headers","num":2,"route":"/v1/responses","wall":1733472002.810}
+{"event":"stream_end","num":2,"route":"/v1/responses","wall":1733472003.940}
+{"event":"request","num":3,"route":"/v1/responses","wall":1733472004.720,"bytes":318900,"image_blocks":2}
+{"event":"headers","num":3,"route":"/v1/responses","wall":1733472005.290}
+{"event":"stream_end","num":3,"route":"/v1/responses","wall":1733472006.110}

@@ -1,0 +1,6 @@
+[
+  {"id":"off","name":"Off","impact":"Skip extra request timing records and service polling.","storage":"0 B overhead"},
+  {"id":"basic","name":"Request","impact":"Asynchronously record per-request preparation, first token/chunk, completion, and token usage.","storage":"~1–3 KB / request"},
+  {"id":"service","name":"Service","impact":"Add HTTP attempt boundaries and poll vLLM Prometheus metrics every 5 s while active (plus start/end snapshots).","storage":"~70 KiB / active minute plus start/end snapshots"},
+  {"id":"detail","name":"Detail","impact":"Poll service & device metrics every 1 s, record output chunk intervals and transfer events, and propagate W3C trace IDs.","storage":"~350 KiB / active minute plus snapshots and engine logs"}
+]

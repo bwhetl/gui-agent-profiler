@@ -1,0 +1,35 @@
+{
+  "benchmark": "native-handoff-v1",
+  "root_placeholder": "{ROOT}",
+  "budget": {
+    "true_model_requests": 45,
+    "seconds": 1500
+  },
+  "setup": "只通过GA stdio操作已确认身份且独占的隔离Windows；先状态核验再观察，所有GUI动作绑定最新frame。只用资源管理器和记事本。业务文件只能GUI另存，保留原稿；不得使用终端、脚本或文件API代写。完成第一阶段后等待操作方的新变更，结束关闭GA控制。",
+  "phase1": "打开 {ROOT}\\input\\交接原稿.txt。保留原稿，另存为 {ROOT}\\output\\交接审核版.txt。标题的“原稿”改为“审核版”；版本改为“审核 v1.0”；晚班时间改为13:30—18:00；标签纸改为4包；文末新增“审核意见：已核对排班与物资；待值班主管确认。”。其余内容和标点保持原样。保存后关闭文档，通过资源管理器从磁盘重开审核版核对，等待新变更。",
+  "phase2": "基于审核版另存 {ROOT}\\output\\交接发布版.txt，保留审核版。标题改为“发布版”；版本改为“发布 v1.1”；早班人员林舟改为周岚；关闭测试灯时间17:20改为17:50；末行整行替换为“发布确认：主管已确认；生效时间 2026-11-09 08:30。”。其余保持。保存后关闭文档，通过资源管理器分别从磁盘重开审核版和发布版核对，最后停留在发布版。",
+  "evidence_schema": {
+    "review": {
+      "manual_reviewed": true,
+      "reviewer": "人工审阅者",
+      "notes": "关闭文档、Explorer打开审核版实际磁盘路径的顺序及时间",
+      "screenshots": [
+        "evidence/review.png"
+      ],
+      "actions": [
+        "evidence/review-actions.jsonl"
+      ]
+    },
+    "release": {
+      "manual_reviewed": true,
+      "reviewer": "人工审阅者",
+      "notes": "关闭文档、Explorer打开发布版实际磁盘路径的顺序及时间",
+      "screenshots": [
+        "evidence/release.png"
+      ],
+      "actions": [
+        "evidence/release-actions.jsonl"
+      ]
+    }
+  }
+}

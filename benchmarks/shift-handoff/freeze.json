@@ -1,0 +1,19 @@
+{
+  "wall": 1793990057.6473067,
+  "master_sha256": "bde1a308c2b62d122400c5e8e6f8c597c2c2a6eb1c011ad076c1c215071cf788",
+  "files": {
+    "task.txt": "fa45e1869a95c40f8b3ac9c947576b4ecf0fe0b1569cd35d500743b6556b3d5e",
+    "mission_mcp.py": "d7fbabf9f60b59c3a3c237a1f3f15ed8f0f0e61dd5b86cd6e70d8cd6ffb9b519",
+    "fixture.py": "67db7fff3d85efa7620132bfbdf73c683b3324d0347274a46941e0000c293933",
+    "runtime.py": "f7f244e22cc4724743c51f9c03193abaae7b438c835ab781d3f1f38c653ed3b9",
+    "editor_io.py": "a4273f30387896332c1c42e36e967c587482f5b8a10bb5092073aa080396628c",
+    "editor_release.txt": "9752894a43f02a38ffa1f685f3d22fc59d1fa5765e83b2fb3de91368a21c7ae8",
+    "score.py": "07075a74803da8eb1888d565b85bd8143665c7d97634ca2ca5b014b60fdbd704",
+    "controls.py": "d474154997aaabc7ca518cb8d3334dc75fd4360567353cb4cafa1a257a6f5808",
+    "gpt_run.py": "7551cd8a91975b30a8f630a49769d5ced8dd5e6186afdbdb6dabba2b3e41a676",
+    "预登记.md": "f912c809f9fb1aa06fa3908e86081e7acbea14ad1768993ee8ffb83e70950247",
+    "briefing/forum-master-v1.svg": "bde1a308c2b62d122400c5e8e6f8c597c2c2a6eb1c011ad076c1c215071cf788",
+    "briefing/shift-brief.png": "f002c278b736cd1233a67725ba8e6a4696a0bbeeba318066404ae176b1e2704c",
+    "briefing/dispatch.png": "c530202c0c7269b975db1654061bbde3b6be78a9da837dccb4e7c0cde98e8026"
+  }
+}

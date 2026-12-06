@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>自部署推理 · GA 工作台</title>
+    <link rel="stylesheet" href="/selfhosted/style.css" />
+    <script defer src="/selfhosted/grid.js"></script>
+    <script defer src="/selfhosted/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <main>
+        <p id="status" role="status"></p>
+        <div class="actions"><button id="reload">刷新记录</button></div>
+        <details id="setup">
+          <summary>运行前采集设置 <span id="default-level"></span></summary>
+          <p>
+            默认档位用于下一次命令行任务和新网页会话。正在运行的会话沿用启动时的选择。
+          </p>
+          <div id="levels"></div>
+          <button id="save">保存默认档位</button
+          ><span id="saved" role="status"></span>
+        </details>
+        <section id="report" hidden>
+          <div class="title">
+            <div>
+              <h1 id="title"></h1>
+              <p id="identity"></p>
+            </div>
+            <a id="dsh-link" target="_top" hidden>查看 DSH 与 GA 时间线 ↗</a>
+          </div>
+          <div class="summary" id="summary"></div>
+          <nav>
+            <button data-tab="timeline" aria-selected="true">请求泳道</button
+            ><button data-tab="metrics">服务统计</button
+            ><button data-tab="requests">耗时统计</button
+            ><button data-tab="raw">原始数据表</button>
+          </nav>
+          <section id="timeline">
+            <div id="overview"></div>
+            <label
+              >模型请求
+              <select id="request"></select
+            ></label>
+            <div id="client"></div>
+            <div id="server"></div>
+          </section>
+          <section id="metrics" hidden>
+            <h2>推理服务采样窗口</h2>
+            <p id="scope"></p>
+            <div id="trends"></div>
+            <label
+              >筛选指标
+              <input
+                id="metric-filter"
+                placeholder="如 prefill、kv、spec_decode"
+            /></label>
+            <div id="metrics-tables"></div>
+          </section>
+          <section id="raw" hidden>
+            <div class="filters">
+              <label
+                >数据集
+                <select id="dataset"></select></label
+              ><input
+                id="filter-raw"
+                type="search"
+                placeholder="筛选当前表"
+                aria-label="筛选当前表"
+              /><button id="xlsx">下载完整 Excel</button
+              ><button id="csv">导出当前表 CSV</button>
+            </div>
+            <p id="raw-note"></p>
+            <div id="raw-grid" class="scroll"></div>
+            <div class="pager">
+              <button id="prev-page">上一页</button><span id="page-info"></span
+              ><button id="next-page">下一页</button>
+            </div>
+          </section>
+          <section id="requests" hidden>
+            <button id="export">下载请求与统计 JSON</button>
+            <div id="request-stats"></div>
+            <div id="request-table"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

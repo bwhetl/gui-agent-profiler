@@ -1,0 +1,48 @@
+{
+  "archive_sha256": "6677756a4ed47a4aa3c25efe1c846a8106d0ac4c362c96b8b817d3d49baa4c17",
+  "source_checks": {
+    "summary.json": "704141248357a495a4d3ccfab2e0a6290ceeb7ecb42204b996bdc63eb6b9e5b9",
+    "judge.py": "b00ff2a99e157d98c3a2fa785e18c3736b4dc975187493f55cb97e8e7f6b8211",
+    "observe.py": "483431a6ea10b1e5428bf679161cdf2e84fe4cc3f1bd523acf1368d0eb269dcb",
+    "fixture.py": "90e708834e6dce93e5ebfa3239d63c9754af6bc0e72c920914f4fe0f32a69c58"
+  },
+  "source_png_count": 257,
+  "prior_window_surface_pairs": {
+    "16": {
+      "n": 20,
+      "both": 0,
+      "only_poll": 1,
+      "only_other": 5,
+      "neither": 14
+    },
+    "33": {
+      "n": 20,
+      "both": 7,
+      "only_poll": 2,
+      "only_other": 9,
+      "neither": 2
+    },
+    "67": {
+      "n": 20,
+      "both": 14,
+      "only_poll": 1,
+      "only_other": 5,
+      "neither": 0
+    },
+    "120": {
+      "n": 20,
+      "both": 20,
+      "only_poll": 0,
+      "only_other": 0,
+      "neither": 0
+    },
+    "300": {
+      "n": 20,
+      "both": 20,
+      "only_poll": 0,
+      "only_other": 0,
+      "neither": 0
+    }
+  },
+  "prior_source_summary_sha256": "c19e521b3be48ef608e45e91262b220af5b6e6a43bb57700a774c1363db1862a"
+}

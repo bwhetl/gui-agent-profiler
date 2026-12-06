@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ga-windows",
+  "version": "0.4.0-rc.3",
+  "description": "Windows 虚拟机纯执行工具",
+  "author": {
+    "name": "GUI-Agent"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GA Windows",
+        "shortDescription": "在虚拟机中截图并执行键鼠操作",
+        "longDescription": "由当前 agent 看图和规划，GA 只执行已配置的 Windows 虚拟机桌面操作。支持跨窗口、键鼠组合动作与执行证据留档。",
+        "developerName": "GUI-Agent",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write",
+          "Interactive"
+        ]
+      }
+    }
+  }
+}

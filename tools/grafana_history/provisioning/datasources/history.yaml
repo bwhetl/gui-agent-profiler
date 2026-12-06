@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: 推理实验历史
+    type: grafana-postgresql-datasource
+    uid: ga-history-pg
+    access: proxy
+    url: $GA_PG_ADDRESS
+    user: $GA_PG_READER
+    jsonData:
+      database: $GA_PG_DATABASE
+      sslmode: $GA_PG_SSLMODE
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: $GA_PG_PASSWORD

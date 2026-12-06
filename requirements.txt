@@ -1,0 +1,9 @@
+mcp==2.3.0
+requests>=2.31
+Pillow>=10
+jsonschema>=4.20
+psutil>=5.9
+websockets==16.0
+zstandard==0.25.0
+pywin32>=306; sys_platform == "win32"
+prometheus-client>=0.20,<1

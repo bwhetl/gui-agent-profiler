@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-tests-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Run unit tests
+        run: |
+          python -m pytest tests/ --ignore=tests/test_live.py --ignore=tests/install_integration.py -q
+      - name: Verify offline timeline demo
+        run: |
+          python tools/import_timeline.py examples/sample_timeline/requests.jsonl examples/sample_timeline/tools.jsonl --output "$env:TEMP\ci_timeline.html" --no-open --overwrite
+
+  unit-tests-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install cross-platform dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install mcp requests Pillow jsonschema psutil prometheus-client pytest
+      - name: Run platform-independent tests
+        run: |
+          python -m pytest tests/test_omni_tools.py tests/test_selfhosted.py tests/test_timeline_activity.py tests/test_timeline_client.py tests/test_timeline_data.py tests/test_timeline_export.py tests/test_timeline_import.py tests/test_timeline_summary.py tests/test_timing_export.py tests/test_infra_tables.py -q
+      - name: Verify offline timeline demo
+        run: |
+          python tools/import_timeline.py examples/sample_timeline/requests.jsonl examples/sample_timeline/tools.jsonl --output /tmp/ci_timeline.html --no-open --overwrite

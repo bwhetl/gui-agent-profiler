@@ -1,0 +1,19 @@
+# 在推理服务可达的回环网络启动 otelcol-contrib；挂载 /var/log/ga-timing。
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+processors:
+  batch:
+    timeout: 1s
+exporters:
+  file:
+    path: /var/log/ga-timing/vllm-traces.jsonl
+    format: json
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file]

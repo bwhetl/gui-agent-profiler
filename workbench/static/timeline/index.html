@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GA 耗时分析</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <b><i>▥</i> GA 耗时分析</b
+      ><button id="export-xlsx" disabled>下载耗时数据表 .xlsx</button><button id="export" disabled>导出 Perfetto ↗</button>
+    </header>
+    <div class="workspace">
+      <aside>
+        <div id="catalog-heading" class="catalog-heading"><h2>运行记录</h2></div>
+        <div id="kinds" class="tabs">
+          <button data-kind="codex" class="active">desktop</button
+          ><button data-kind="dsh">DSH</button><button data-kind="vm">虚拟机</button
+          ><button data-kind="host">本机 GA</button>
+        </div>
+        <input
+          id="search"
+          aria-label="搜索记录"
+          placeholder="搜索会话或运行编号"
+        />
+        <label id="include-other-label"><input id="include-other" type="checkbox"><span id="include-other-text">包括普通会话</span></label><div id="catalog"></div>
+      </aside>
+      <main>
+        <section class="heading">
+          <div id="origin"></div>
+          <h1 id="title">选择运行记录</h1>
+          <p id="summary" role="status"></p>
+        </section>
+        <div id="timeline-content" hidden>
+          <div id="overview-layout">
+            <section id="overview" class="panel" hidden>
+              <div class="section-title">
+                <h2>主要耗时</h2>
+                <small>已完成回合 · 墙钟时间</small>
+              </div>
+              <div id="breakdown"></div>
+              <div id="rechecks"></div>
+            </section>
+            <section id="slow-events-panel" class="panel" hidden>
+              <div class="section-title"><h2 id="slow-events-title">耗时最长的事件</h2><button id="slow-events-all"></button></div>
+              <div id="slow-events"></div>
+            </section>
+          </div>
+          <div id="analysis-layout">
+            <div class="timeline-column">
+              <section id="timeline-panel" class="panel">
+                <div class="section-title">
+                  <h2>过程时间线</h2>
+                  <button id="back-overview" hidden>返回耗时总览</button>
+                  <button id="reset" hidden>显示全程</button>
+                </div>
+                <label id="compact-time-label"><input id="compact-time" type="checkbox" checked><span id="compact-time-text">折叠无记录间隔</span></label><p id="activity-note" class="note"></p><div id="chart"></div>
+              </section>
+              <section id="unlocated-panel" class="panel" hidden>
+                <div class="section-title"><h2 id="unlocated-title">时间未定位</h2></div>
+                <div id="unlocated"></div>
+              </section>
+              <section id="events-panel" class="panel">
+                <div class="section-title"><h2>事件</h2><small id="events-count" role="status"></small></div>
+                <div class="event-controls">
+                  <input id="event-search" type="search" aria-label="搜索事件" placeholder="工具名、动作或请求 ID">
+                  <select id="filter" aria-label="事件类型"><option>全部类型</option></select>
+                  <select id="event-status" aria-label="事件状态"><option value="">全部状态</option><option value="failed">异常</option><option value="unfinished">结束未记录</option></select>
+                  <select id="event-order" aria-label="排序方式"><option value="time">按时间</option><option value="duration">按耗时</option></select>
+                  <button id="event-group" hidden></button>
+                </div>
+                <div id="events"></div>
+              </section>
+            </div>
+            <section id="detail-panel" class="panel" aria-labelledby="detail-title">
+              <div class="section-title"><h2 id="detail-title" tabindex="-1">事件详情</h2><button id="locate-selected" hidden>定位到时间线</button></div>
+              <div id="detail-scroll"><div id="detail">选择一个事件查看测量边界与截图。</div><div id="relations" hidden></div></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <dialog id="evidence-viewer" aria-label="证据放大查看"></dialog>
+  </body>
+</html>

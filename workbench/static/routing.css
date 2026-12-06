@@ -1,0 +1,12 @@
+:root{font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:#24211e;background:#faf8f5}
+body{margin:0}
+main{max-width:960px;margin:24px auto;padding:0 20px}
+.session{background:white;border:1px solid #e9e3dc;border-radius:10px;padding:14px 18px;margin:12px 0;display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.identity{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+h2{font-size:15px;margin:0 0 4px}
+small,.state{color:#6f6760}
+.machine{font-weight:600;overflow-wrap:anywhere}
+button{padding:6px 10px;border:1px solid #e9e3dc;border-radius:8px;background:white;color:inherit;font:inherit;cursor:pointer}
+button:hover{border-color:#c6a384;background:#fffaf5}
+button:focus-visible{outline:3px solid #e4a278;outline-offset:2px}
+.error{color:#a42622}
