@@ -1,0 +1,67 @@
+diff --git a/vllm_omni/diffusion/graph.py b/vllm_omni/diffusion/graph.py
+index 7c31e43..b3c20c7 100644
+--- a/vllm_omni/diffusion/graph.py
++++ b/vllm_omni/diffusion/graph.py
+@@ -207,6 +207,10 @@ def build_denoise_graph_runner(
+         return None
+     device = get_local_device()
+     graph_cls = current_omni_platform.get_graphed_forward_cls()
++    if device.type == "npu" and group is None and name == "ZImage DiT":
++        from vllm_omni.platforms.npu.denoise_graph import NPUDenoiseGraphedForward
++
++        graph_cls = NPUDenoiseGraphedForward
+     release = bool(od_config.diffusion_graph_release_after_denoise)
+     runner = graph_cls(
+         _StepForward(fn),
+diff --git a/vllm_omni/platforms/npu/denoise_graph.py b/vllm_omni/platforms/npu/denoise_graph.py
+new file mode 100644
+index 0000000..a3f4af6
+--- /dev/null
++++ b/vllm_omni/platforms/npu/denoise_graph.py
+@@ -0,0 +1,46 @@
++# SPDX-License-Identifier: Apache-2.0
++from collections.abc import Callable, Iterator
++from contextlib import contextmanager
++from typing import Any
++
++import torch
++
++from vllm_omni.diffusion.cuda_graph import GraphedForward
++from vllm_omni.platforms.npu.graph_tools import NPUExactGraphRunner
++
++
++class NPUDenoiseGraphedForward(GraphedForward):
++    """Capture a single-device denoising step with fixed-address inputs."""
++
++    graph_kind = "NPU"
++    _sync_probe = False
++
++    def _graphs_supported(self) -> bool:
++        return self.device.type == "npu" and self.group is None and NPUExactGraphRunner.is_supported()
++
++    @contextmanager
++    def _warmup_stream(self) -> Iterator[None]:
++        caller = torch.npu.current_stream(self.device)
++        side = torch.npu.Stream(device=self.device)
++        side.wait_stream(caller)
++        with torch.npu.stream(side):
++            yield
++        caller.wait_stream(side)
++
++    def _capture_graph(self, body: Callable[[], Any]) -> tuple[Any, Any]:
++        from mindiesd.compilation.compiliation_config import CompilationConfig
++        from vllm.platforms import current_platform
++
++        torch.npu.synchronize(self.device)
++        graph = torch.npu.NPUGraph()
++        # MindIE FA uses this flag to join its secondary mask stream before
++        # capture_end. Restore the process setting after recording the step.
++        previous = CompilationConfig.aclgraph_only
++        CompilationConfig.aclgraph_only = True
++        try:
++            with torch.npu.graph(graph, pool=current_platform.get_global_graph_pool()):
++                outputs = body()
++        finally:
++            CompilationConfig.aclgraph_only = previous
++        torch.npu.synchronize(self.device)
++        return graph, outputs

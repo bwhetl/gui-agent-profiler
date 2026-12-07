@@ -1,0 +1,595 @@
+{
+  "category": "notepad",
+  "A": [
+    {
+      "lane": "model",
+      "begin_ms": -0.6579999999999018,
+      "end_ms": 3226,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 16.61999999999989,
+      "end_ms": 2372,
+      "background": false,
+      "purpose": "session-title"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 3458.762,
+      "end_ms": 5837,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 6603.25,
+      "end_ms": 6610.81591796875,
+      "tool": "ga_status",
+      "visual": null
+    },
+    {
+      "lane": "model",
+      "begin_ms": 6685.553,
+      "end_ms": 9410,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 9433.504638671875,
+      "end_ms": 9704.211669921875,
+      "tool": "ga_observe",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 9855.011999999999,
+      "end_ms": 17599,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 17696.4072265625,
+      "end_ms": 20461.986328125,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 20542.48,
+      "end_ms": 25416,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 25487.64404296875,
+      "end_ms": 31090.66357421875,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 31178.131,
+      "end_ms": 38592,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 38685.906005859375,
+      "end_ms": 44340.617431640625,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 44447.292,
+      "end_ms": 51283,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 51377.305419921875,
+      "end_ms": 54125.26318359375,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 54230.502,
+      "end_ms": 72872,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 72955.2763671875,
+      "end_ms": 78444.28735351562,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 78528.387,
+      "end_ms": 86086,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 86141.593,
+      "end_ms": 92701,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 92768.98413085938,
+      "end_ms": 95809.68969726562,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 95926.583,
+      "end_ms": 103734,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 103753.9892578125,
+      "end_ms": 103780.47827148438,
+      "tool": "ga_inspect",
+      "visual": null
+    },
+    {
+      "lane": "model",
+      "begin_ms": 103837.103,
+      "end_ms": 110601,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 110673.12231445312,
+      "end_ms": 113446.83227539062,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 113550.738,
+      "end_ms": 124408,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 124424.8798828125,
+      "end_ms": 124653.4453125,
+      "tool": "ga_observe",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 124745.134,
+      "end_ms": 140955,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 141048.17724609375,
+      "end_ms": 143806.712890625,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 143878.901,
+      "end_ms": 152580,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 152590.07592773438,
+      "end_ms": 152624.13500976562,
+      "tool": "ga_control",
+      "visual": null
+    },
+    {
+      "lane": "model",
+      "begin_ms": 152794.082,
+      "end_ms": 159654,
+      "background": false,
+      "purpose": "agent"
+    }
+  ],
+  "B": [
+    {
+      "lane": "model",
+      "begin_ms": -0.32999999999992724,
+      "end_ms": 2297,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 15.472999999999956,
+      "end_ms": 1413,
+      "background": false,
+      "purpose": "session-title"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 2366.187,
+      "end_ms": 3995,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 4817.54296875,
+      "end_ms": 4827.541259765625,
+      "tool": "ga_status",
+      "visual": null
+    },
+    {
+      "lane": "model",
+      "begin_ms": 4891.558,
+      "end_ms": 6658,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 6686.15673828125,
+      "end_ms": 6984.2431640625,
+      "tool": "ga_observe",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 7110.168,
+      "end_ms": 12516,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 9656.914,
+      "end_ms": 13158,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 12573.387999999999,
+      "end_ms": 17199,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 17273.823974609375,
+      "end_ms": 19573.130615234375,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 19689.078999999998,
+      "end_ms": 24648,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 22736.194,
+      "end_ms": 28454,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 24733.333251953125,
+      "end_ms": 26501.942626953125,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 26582.866,
+      "end_ms": 32129,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 30039.456,
+      "end_ms": 35675,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 32217.720703125,
+      "end_ms": 33303.096435546875,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 33378.384,
+      "end_ms": 38937,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 36953.223,
+      "end_ms": 40658,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 39034.134765625,
+      "end_ms": 39895.99609375,
+      "tool": "ga_act",
+      "visual": "roi"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 39948.887,
+      "end_ms": 46213,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 43166.436,
+      "end_ms": 46466,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 46291.68994140625,
+      "end_ms": 47948.177001953125,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 48048.074,
+      "end_ms": 53655,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 51628.702,
+      "end_ms": 58179,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 53731.927978515625,
+      "end_ms": 54844.844970703125,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 54908.584,
+      "end_ms": 61180,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 59034.143,
+      "end_ms": 64038,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 61266.412353515625,
+      "end_ms": 62462.14501953125,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 62621.443,
+      "end_ms": 70241,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 67564.466,
+      "end_ms": 73179,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 70337.15209960938,
+      "end_ms": 71152.22802734375,
+      "tool": "ga_act",
+      "visual": "roi"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 71231.246,
+      "end_ms": 76864,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 74860.228,
+      "end_ms": 77897,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 76945.67797851562,
+      "end_ms": 77785.78076171875,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 77903.492,
+      "end_ms": 85122,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 82302.07,
+      "end_ms": 86678,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 85231.57836914062,
+      "end_ms": 86570.38134765625,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 86682.109,
+      "end_ms": 93552,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 91124.19,
+      "end_ms": 96420,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 93643.9755859375,
+      "end_ms": 94491.5966796875,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 94592.084,
+      "end_ms": 102310,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 99314.683,
+      "end_ms": 103715,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 102354.56,
+      "end_ms": 109714,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 109794.57739257812,
+      "end_ms": 112556.75,
+      "tool": "ga_act",
+      "visual": "roi"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 112642.151,
+      "end_ms": 118669,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 117419.73300000001,
+      "end_ms": 119999,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 118691.330078125,
+      "end_ms": 118931.59790039062,
+      "tool": "ga_observe",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 119024.157,
+      "end_ms": 127146,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 124523.063,
+      "end_ms": 130693,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 127232.20458984375,
+      "end_ms": 129365.96411132812,
+      "tool": "ga_act",
+      "visual": "full"
+    },
+    {
+      "lane": "model",
+      "begin_ms": 129472.759,
+      "end_ms": 136797,
+      "background": false,
+      "purpose": "agent"
+    },
+    {
+      "lane": "summary",
+      "begin_ms": 135226.015,
+      "end_ms": 140467,
+      "background": true,
+      "purpose": "image_summary"
+    },
+    {
+      "lane": "gui",
+      "begin_ms": 136811.9658203125,
+      "end_ms": 136848.61254882812,
+      "tool": "ga_control",
+      "visual": null
+    },
+    {
+      "lane": "model",
+      "begin_ms": 137029.262,
+      "end_ms": 148845,
+      "background": false,
+      "purpose": "agent"
+    }
+  ]
+}

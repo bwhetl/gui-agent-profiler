@@ -68,9 +68,33 @@ flowchart LR
 
 - **SP vs TP 选型洞察**：Ulysses SP4 将 2K DiT 去噪从 `15.23 s` 降至 `3.97 s`（VAE 解码固定约 `0.97 s`），`msprof` 导出测得单次 2K 请求 **1,024 次 All-to-All** 的未重叠暴露通信为 `0.59–0.83 s`；TP2 每 die 省约 **9 GiB HBM** 且在 4 参考图编辑反超 SP2 快 **14%**。
 
-### 3. 待合入验证实验 *（执行方案见 `docs/experiment_plans/`）*
-- **Task 2（[执行方案](docs/experiment_plans/task2_omni_graph_and_mcp.md)）**：MiniMax H3 VAE Tile Graph 实测（8× A3）、单卡 DiT `NPUGraph` 移植与 1K/2K 加速比（1× A3）、Qwen-Image-2.1 SP4 接入 Omni MCP 端到端 Perfetto 闭环（4× A3）。
-- **Task 3（[执行方案](docs/experiment_plans/task3_multimodal_replay_and_harness_ab.md)）**：多模态真实 Trace 混排并发回放对比 `4×TP2` 混部与均衡 KV-aware PD 分离（开启 `recompute_scheduler_enable`，8× A3），及 5 题 WAA Harness 联合优化 A/B 对照。
+### 3. Diffusion 图加速与端到端 Omni MCP 闭环
+*详情报告与补丁：[Task 2 实验报告](docs/results/task2_omni_graph_and_mcp.md) · [`patches/zimage_dit_npu_graph.patch`](patches/zimage_dit_npu_graph.patch) · [Perfetto Trace](examples/omni_mcp_e2e/e2e_perfetto.json)*
+
+- **`MiniMax H3-Image` VAE Decoder Tile Graph（8× A3，TP8 DiT/Encoder，50 层 offload，6 步）**：
+  - **4K（`4096×4096`）**：VAE 解码由 `1.739 s → 1.008 s`（**1.73× 提速**，`−0.731 s`），热态 HTTP P50 由 `8.469 s → 7.701 s`（`−0.769 s`，约 9.1% E2E 收益，Amdahl 上界 `1.258×`）；**2K（`2048×2048`）**：VAE 解码由 `0.389 s → 0.286 s`（**1.36×**）。12 组对比输出全部 bit-exact（**MAE = 0，PSNR = ∞**）。
+- **单卡 DiT `NPUGraph` 移植、CANN 捕图修复与观测失真定位（`Z-Image-Turbo`，1× A3，8 步）**：
+  - 定位并修复 MindIE FlashAttention 辅助 mask 流未在 `capture_end` 前汇合引发的 **CANN `107025 / EE1017`** 捕图失败：在 `NPUDenoiseGraphedForward._capture_graph` 期间切换 `CompilationConfig.aclgraph_only = True` 并在 `finally` 恢复（[最小补丁](patches/zimage_dit_npu_graph.patch)），1K 文生图、1K 参考图编辑与 2K 文生图均实现 bit-exact（**MAE = 0，PSNR = ∞**）。
+  - **Profiler 观测失真发现**：开启 `msprof` 时 Z-Image 1K 空泡由 `32.01% → 0.10%`（延迟下发 `24.41% → 0.00%`），但采数自身将 1K 请求拖慢至 `3.970 s`（非采数 `2.405 s`）并放大了 Host 下发空泡；关闭 `msprof` 进行 10 轮热态基准测试后，1K 端到端收益为 `1.0028×`（`2.373 → 2.367 s`）、2K 为 `1.0037×`（`14.268 → 14.216 s`），证明未插桩下单卡已接近算力饱和。
+- **端到端 Omni MCP + Windows VM 闭环（`Qwen-Image-2.1-Turbo` SP4，4× A3）**：串联 VLM 规划 → `omni_generate_image`（`6.111 s` tool / `1.437 s` server）→ `omni_edit_image`（`16.847 s` tool / `10.562 s` server）→ Windows 执行 MCP 在画图打开与 SHA-256 校验，并导出一体化 Perfetto Trace。
+
+![Omni MCP E2E 时间线](docs/assets/omni_mcp_e2e_timeline.png)
+
+### 4. 多模态真实 Trace 混部 vs PD 回放与 WAA Harness A/B
+*详情报告与样本：[Task 3 实验报告](docs/results/task3_multimodal_replay_and_harness_ab.md) · [WAA 泳道样本](examples/waa_harness_ab/3b_swimlane.json)*
+
+*8× Ascend A3，`Qwen3.8-27B BF16`，`FULL_DECODE_ONLY`，D 侧开启 `recompute_scheduler_enable=True`，3 条 OSWorld-V2 轨迹在并发 1–16 正倒序回放（8,460/8,460 零失败、零超时、零抢占）。*
+
+| 并发 16 架构（全在线窗口） | 输出吞吐 | 客户端 TTFT P95 | 引擎 ITL P99 | 客户端 SSE P95 | 引擎 >200 ms 卡顿 |
+|---|---:|---:|---:|---:|---:|
+| **`4×TP2` 混部** | **`249–251 tok/s`** | **`3.9–4.0 s`** | `385–386 ms` | `307–321 ms` | 跨请求 Prefill 干扰 |
+| **`3P1D`（KV-aware PD）** | `122–137 tok/s` | `49.8–54.5 s` | `88–90 ms`（**−77.0%**） | `100–108 ms`（**−66.7%**） | **`0.00%`** |
+| **`2P2D`（KV-aware PD）** | `121–130 tok/s` | `52.0–93.7 s` | **`66–68 ms`（−82.6%）** | **`81–84 ms`（−73.7%）** | **`0.00%`** |
+
+- **定量因果边界**：混部并发 16 下同实例叠加大图像请求（≥1 MB、≥60k tokens）Prefill 窗口时，>200 ms SSE 卡顿放大 **3.3 倍（`5.4% → 18.0%–18.1%`）**；而固定 8 卡下 PD 的 P 侧负载均衡溢出会把长会话打散到非粘性 P 实例，导致 P 侧 Prefix Cache 命中率从 `93.7%–94.4%` 跌至 `53.7%–76.4%`，引发 Prefill 重算与 P 队列积压（`TTFT P95 49.8–93.7 s`）。
+- **5 题 WAA Harness 联合优化 A/B（20 轮 ABBA）**：独立诊断通过率保持 **7/10 vs 7/10**（官方 `5/10 → 6/10`），端到端 **中位耗时降低 33.0%**（`208.2 → 139.5 s`）、**均值降低 17.1%**（`194.6 → 161.4 s`）、输出 token 减少 **65.0%**、摘要阻塞降低 **80.8%**、动作/等待耗时降低 **18.9%**。
+
+![多模态混部 vs PD 容量对比](docs/assets/3a_multimodal_colocated_vs_pd.png)
 
 ---
 

@@ -70,11 +70,36 @@ flowchart LR
 | 1024×1024 Edit (1 / 2 / 4 refs) | 3.79 / 4.93 / 7.52 s | 2.82 / 3.74 / 6.07 s | **1.96 / 2.67 / 4.54 s** | — / — / 5.22 s |
 | 2K Peak HBM / Die | 58.6 GiB | 59.4 GiB | 59.4 GiB | **50.4 GiB** |
 
-- **SP vs TP trade-off**: Ulysses SP4 cuts 2K DiT denoising from `15.23 s → 3.97 s` (VAE fixed at `~0.97 s`) with **1,024 All-to-All ops/req** (`0.59–0.83 s` exposed non-overlapped communication via `msprof`); TP2 saves **~9 GiB HBM/die** and beats SP2 by **14%** on 4-ref image editing.
+- **SP vs TP trade-off**: Ulysses SP4 cuts 2K DiT denoising from `15.23 s → 3.97 s` (VAE fixed at approx. `0.97 s`) with **1,024 All-to-All ops/req** (`0.59–0.83 s` exposed non-overlapped communication via `msprof`); TP2 saves **approx. 9 GiB HBM/die** and beats SP2 by **14%** on 4-ref image editing.
 
-### 3. Upcoming Benchmarks *(In Progress — Plans in `docs/experiment_plans/`)*
-- **Task 2 ([Plan](docs/experiment_plans/task2_omni_graph_and_mcp.md))**: MiniMax H3-Image VAE Tile Graph A/B (8× A3), single-card DiT `NPUGraph` port from `decode_graph.py` (`1024×1024` vs `2048×2048`, 1× A3), and Qwen-Image-2.1 SP4 end-to-end Omni MCP Perfetto trace (4× A3).
-- **Task 3 ([Plan](docs/experiment_plans/task3_multimodal_replay_and_harness_ab.md))**: Mixed multimodal real HTTP trace replay comparing `4×TP2` colocated vs load-balanced KV-aware PD (`recompute_scheduler_enable=True`, 8× A3), and 5-task WAA Harness combined optimization A/B.
+### 3. Diffusion Graph Acceleration & Omni MCP Closed Loop
+*Detailed writeup & patch: [Task 2 Report](docs/results/task2_omni_graph_and_mcp.md) · [`patches/zimage_dit_npu_graph.patch`](patches/zimage_dit_npu_graph.patch) · [Perfetto Trace](examples/omni_mcp_e2e/e2e_perfetto.json)*
+
+- **`MiniMax H3-Image` VAE Decoder Tile Graph (8× A3, TP8 DiT/Encoder, 50-layer offload, 6 steps)**:
+  - **4K (`4096×4096`)**: VAE Decoder `1.739 s → 1.008 s` (**1.73×**, `−0.731 s`), hot HTTP P50 `8.469 s → 7.701 s` (`−0.769 s`, ~9.1% E2E; Amdahl upper bound `1.258×`); **2K (`2048×2048`)**: VAE Decoder `0.389 s → 0.286 s` (**1.36×**). All 12 pairs are bit-exact (**MAE = 0, PSNR = ∞**).
+- **Single-Card DiT `NPUGraph` Port & CANN Bug Fix (`Z-Image-Turbo`, 1× A3, 8 steps)**:
+  - Solved **CANN `107025 / EE1017`** (MindIE FlashAttention auxiliary mask stream failing to rejoin capture stream before `capture_end`) via `CompilationConfig.aclgraph_only = True` in `NPUDenoiseGraphedForward._capture_graph` with `finally` restore ([patch](patches/zimage_dit_npu_graph.patch)). Bit-exact across 1K T2I, 1K edit, and 2K T2I (**MAE = 0, PSNR = ∞**).
+  - **Profiler Observer Distortion**: Under `msprof`, Z-Image 1K kernel gap dropped `32.01% → 0.10%` (`24.41% → 0.00%` delayed submission), but `msprof` instrumentation slowed the 1K request (`2.405 s → 3.970 s`) and inflated Host gaps; with `msprof` OFF (10 formal hot runs), E2E gain is `1.0028×` on 1K (`2.373 → 2.367 s`) and `1.0037×` on 2K (`14.268 → 14.216 s`).
+- **End-to-End Omni MCP + Windows VM Closed Loop (`Qwen-Image-2.1-Turbo` SP4, 4× A3)**:
+  - Verified VLM planner → `omni_generate_image` (`6.111 s` tool / `1.437 s` server) → `omni_edit_image` (`16.847 s` tool / `10.562 s` server) → Windows Execution MCP inspection in MS Paint (host/VM SHA-256 identical) + unified Perfetto export.
+
+![Omni MCP E2E Timeline](docs/assets/omni_mcp_e2e_timeline.png)
+
+### 4. Multimodal Real-Trace Colocated vs PD Replay & WAA Harness A/B
+*Detailed writeup & artifacts: [Task 3 Report](docs/results/task3_multimodal_replay_and_harness_ab.md) · [WAA Swimlane Sample](examples/waa_harness_ab/3b_swimlane.json)*
+
+*8× Ascend A3, `Qwen3.8-27B BF16`, `FULL_DECODE_ONLY`, D `recompute_scheduler_enable=True`, 3 OSWorld-V2 traces across conc 1–16 (8,460/8,460 requests, 0 failures/timeouts/preemptions).*
+
+| Conc=16 Config | Throughput | Client TTFT P95 | Engine ITL P99 | Client SSE ITL P95 | Engine >200 ms Stalls |
+|---|---:|---:|---:|---:|---:|
+| **`4×TP2` Colocated** | **`249–251 tok/s`** | **`3.9–4.0 s`** | `385–386 ms` | `307–321 ms` | Cross-req prefill interference |
+| **`3P1D` (KV-aware PD)** | `122–137 tok/s` | `49.8–54.5 s` | `88–90 ms` (**−77.0%**) | `100–108 ms` (**−66.7%**) | **`0.00%`** |
+| **`2P2D` (KV-aware PD)** | `121–130 tok/s` | `52.0–93.7 s` | **`66–68 ms` (−82.6%)** | **`81–84 ms` (−73.7%)** | **`0.00%`** |
+
+- **Causal Mechanisms**: On colocated conc=16, overlapping another session's long-image request (≥1 MB, ≥60k tokens) prefill window amplifies >200 ms SSE stalls **3.3× (`5.4% → 18.0%–18.1%`)**. Conversely, under fixed 8 cards, P-side load-gap spillover bounces sessions off their sticky P, dropping P Prefix Cache hit rate (`93.7%–94.4% → 53.7%–76.4%`) and driving prefill recomputation + P queuing (`TTFT P95 49.8–93.7 s`).
+- **5-Task WAA Harness Combined Optimization A/B (20 runs ABBA)**: Preserves **7/10 vs 7/10** independent diagnostic pass rate (official `5/10 → 6/10`) while cutting **median E2E latency by 33.0%** (`208.2 → 139.5 s`), **mean latency by 17.1%** (`194.6 → 161.4 s`), output tokens by **65.0%**, history summary blocking by **80.8%**, and action/wait by **18.9%**.
+
+![Multimodal Colocated vs PD Capacity](docs/assets/3a_multimodal_colocated_vs_pd.png)
 
 ---
 
@@ -121,5 +146,7 @@ python -m omni_tools.mcp_server --base-url http://127.0.0.1:8000 --model Qwen-Im
 | `plugins/vllm_timing/` | Optional vLLM `OutputProcessor` timing plugin for per-token engine instrumentation |
 | `infra_reports/` | GuideLLM HTML & AIPerf Dash report builders for multi-concurrency VLM sweeps |
 | `benchmarks/` | WAA gated runner, trajectory diagnostics, and desktop micro-benchmarks |
-| `examples/` | Sanitized sample JSONL logs for offline timeline & Perfetto export |
+| `examples/` | Sanitized sample JSONL logs, Perfetto traces, and WAA swimlane artifacts |
+| `patches/` | Minimal upstream bugfix patches (e.g., `Z-Image-Turbo` DiT `NPUGraph` CANN fix) |
+| `docs/` | Architecture notes, experiment plans, result reports (`docs/results/`), and charts |
 | `tests/` | Automated unit test suite + GitHub Actions CI |

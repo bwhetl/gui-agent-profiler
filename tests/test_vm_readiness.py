@@ -108,7 +108,7 @@ class ListenerTests(unittest.TestCase):
             second.accept.side_effect=end
             with patch('plugin_controller.hv_socket',side_effect=[first,second]):c.accept()
             first.close.assert_called_once();second.bind.assert_called_once()
-            events=[json.loads(s) for s in (c.directory/'events.jsonl').read_text().splitlines()]
+            events=[json.loads(s) for s in (c.directory/'events.jsonl').read_text(encoding='utf-8').splitlines()]
             self.assertTrue(events[0]['retrying']);self.assertEqual(events[-1]['kind'],'listening')
     def test_permanent_bind_failure_is_reported_without_retry(self):
         with tempfile.TemporaryDirectory() as temp:
