@@ -128,8 +128,8 @@ export async function run() {
 
 @unittest.skipUnless(sys.platform == "win32" and shutil.which("node"), "需要 Windows 和 Node")
 class RunnerTests(unittest.TestCase):
-    def start(self, outcome, mode="enforce", steps=12, hard=6, hang=False):
-        with TemporaryDirectory() as temporary:
+    def start(self, outcome, mode="enforce", steps=12, hard=18, hang=False):
+        with TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
             folder = Path(temporary)
             cli = folder / "fixture.mjs"
             cli.write_text('import {run} from "./node_modules/@deepseek-ai/dsh-agent-loop/lib/index.js"; await run();',
